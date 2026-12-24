@@ -14,7 +14,7 @@ interface FilmHeroProps {
   runtime: number;
   genres: Genre[];
 }
-export default function FilmHero(props: FilmHeroProps) {
+export default async function FilmHero(props: FilmHeroProps) {
   const {
     genres,
     original_title,
@@ -41,6 +41,7 @@ export default function FilmHero(props: FilmHeroProps) {
           runtime={runtime}
         />
         <GenreTags genres={genres} />
+        <form action=''></form>
       </div>
     </section>
   );

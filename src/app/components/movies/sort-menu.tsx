@@ -4,4 +4,4 @@ type SortMenuProps = {
   parameter: string;
   switchFunction: () => void;
 };
-export const SortMenu = ({ options }: SortMenuProps[]) => {};
+export const SortMenu = ({}: SortMenuProps[]) => {};
