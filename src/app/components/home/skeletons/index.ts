@@ -1,1 +1,1 @@
-export { SkeletonMovieGrid } from './skeleton-movie-grid';
+export { SkeletonMovieGrid } from "./skeleton-movie-grid";
