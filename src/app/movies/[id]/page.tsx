@@ -1,12 +1,13 @@
-import { FilmHero } from '@/app/components/movies/[id]';
-import FilmBody from '@/app/components/movies/[id]/film-body/film-body';
-import { TMDB_IMAGE_BASE_URL } from '@/app/components/shared/constants';
+import { TMDB_IMAGE_BASE_URL } from '@/app/constants';
 import { getFilmById } from '@/app/lib/tmdb/endpoints';
 import { ArrowLeft } from 'lucide-react';
 
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { FilmHero } from './_components';
+import FilmBody from './_components/film-body/film-body';
+
 export default async function Page(props: PageProps<'/movies/[id]'>) {
   const { id } = await props.params;
 

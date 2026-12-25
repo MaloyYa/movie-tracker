@@ -1,10 +1,11 @@
 import Image from 'next/image';
-import { TMDB_IMAGE_BASE_URL } from '../../../shared/constants';
+
 import FilmTitle from './film-title';
 import FilmBio from './film-bio';
 import GenreTags from './genre-tags';
 import { Genre } from '@/app/types';
 import { Bookmark } from 'lucide-react';
+import { TMDB_IMAGE_BASE_URL } from '@/app/constants';
 
 interface FilmHeroProps {
   poster_path: string;

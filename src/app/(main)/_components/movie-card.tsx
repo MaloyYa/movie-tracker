@@ -1,15 +1,15 @@
+import { TMDB_IMAGE_BASE_URL } from '@/app/constants';
 import { Film } from '@/app/lib/tmdb/types';
 import { Clapperboard, StarIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { TMDB_IMAGE_BASE_URL } from '../shared/constants';
 
 export const MovieCard = ({
   id,
   poster_path,
   release_date,
   title,
-  vote_average,
+  vote_average
 }: Film) => {
   const releaseYear = release_date ? new Date(release_date).getFullYear() : '';
   return (
