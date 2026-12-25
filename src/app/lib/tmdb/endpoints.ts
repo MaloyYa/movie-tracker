@@ -7,6 +7,10 @@ export async function getPopular() {
   const response = await tmdbFetch<MoviesResponse>(
     '/movie/popular?language=ru-RU&page=1'
   );
+  if (!response) {
+    return [];
+  }
+
   return response.results;
 }
 export async function searchFilmByName(movieName: string) {
