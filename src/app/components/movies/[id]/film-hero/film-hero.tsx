@@ -1,9 +1,10 @@
 import Image from 'next/image';
-import { TMDB_IMAGE_BASE_URL } from '../../shared/constants';
+import { TMDB_IMAGE_BASE_URL } from '../../../shared/constants';
 import FilmTitle from './film-title';
 import FilmBio from './film-bio';
 import GenreTags from './genre-tags';
 import { Genre } from '@/app/types';
+import { Bookmark } from 'lucide-react';
 
 interface FilmHeroProps {
   poster_path: string;
@@ -31,9 +32,9 @@ export default async function FilmHero(props: FilmHeroProps) {
         alt={title}
         width='260'
         height='400'
-        className='rounded-2xl'
+        className='rounded-2xl hidden md:block'
       />
-      <div className='flex flex-col'>
+      <div className='flex flex-col pb-3'>
         <FilmTitle title={title} original_title={original_title} />
         <FilmBio
           release_date={release_date}
@@ -41,7 +42,15 @@ export default async function FilmHero(props: FilmHeroProps) {
           runtime={runtime}
         />
         <GenreTags genres={genres} />
-        <form action=''></form>
+        <form action='' className='mt-auto'>
+          <button
+            type='submit'
+            className='flex items-center gap-2 bg-(--accent) hover:bg-(--accent-hover) p-2 rounded-md cursor-pointer  transition-colors duration-500 text-(--accent-foreground) shadow-md'
+          >
+            <Bookmark />
+            <strong>Добавить в избранное</strong>
+          </button>
+        </form>
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ export default function FilmBio({
 }: FilmBioProps) {
   const dateRelease = new Date(release_date).getFullYear();
   return (
-    <div className='flex gap-6 flex-col md:flex-row mb-4'>
+    <div className='flex gap-6  mb-4'>
       <div className='flex gap-2 items-center'>
         <Star className='fill-(--accent) stroke-(--accent)' />
         <p>

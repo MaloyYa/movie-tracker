@@ -6,7 +6,7 @@ interface GenreTagsProps {
 
 export default function GenreTags({ genres }: GenreTagsProps) {
   return (
-    <ul className='flex gap-3'>
+    <ul className='flex gap-3 mb-5 md:mb-10 flex-wrap'>
       {genres.length &&
         genres.map(genre => (
           <li

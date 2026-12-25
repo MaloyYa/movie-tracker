@@ -1,1 +1,1 @@
-export { default as FilmHero } from './film-hero';
+export { FilmHero } from './film-hero';
