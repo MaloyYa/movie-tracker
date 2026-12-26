@@ -1,1 +1,1 @@
-export { type Genre } from './genre.type';
+export { type Genre } from "./genre.type";

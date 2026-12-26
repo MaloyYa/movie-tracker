@@ -1,7 +1,7 @@
-import FilmInfo from './film-info';
-import FilmRating from './film-rating';
+import MovieInfo from './movie-info';
+import MovieRating from './movie-rating';
 
-interface FilmBodyProps {
+interface MovieBodyProps {
   overview: string;
   origin_country: Array<string>;
   status: string;
@@ -11,7 +11,7 @@ interface FilmBodyProps {
   vote_count: number;
   vote_average: number;
 }
-export default function FilmBody({
+export default function MovieBody({
   overview,
   origin_country,
   status,
@@ -20,17 +20,17 @@ export default function FilmBody({
   original_title,
   vote_average,
   vote_count
-}: FilmBodyProps) {
+}: MovieBodyProps) {
   return (
     <section className='flex w-full flex-col md:flex-row justify-between px-[3%] md:gap-10 items-start bg-(--background)'>
-      <FilmInfo
+      <MovieInfo
         overview={overview}
         origin_country={origin_country}
         status={status}
         runtime={runtime}
         release_date={release_date}
       />
-      <FilmRating
+      <MovieRating
         original_title={original_title}
         vote_average={vote_average}
         vote_count={vote_count}

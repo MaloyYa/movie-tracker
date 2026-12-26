@@ -1,15 +1,15 @@
 import { LucideIcon } from 'lucide-react/types';
 
-export interface FilmDetailItemProps {
+export interface MovieDetailItemProps {
   icon: LucideIcon;
   title: string;
   subtitle: string | number;
 }
-export default function FilmDetailItem({
+export default function MovieDetailItem({
   icon: Icon,
   subtitle,
   title
-}: FilmDetailItemProps) {
+}: MovieDetailItemProps) {
   return (
     <div className='flex gap-4 items-center text-(--muted)'>
       <Icon />

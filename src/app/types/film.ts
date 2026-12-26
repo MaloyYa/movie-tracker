@@ -1,4 +1,4 @@
-import { Genre } from './genre.type';
+import { Genre } from "./genre.type";
 
 export type FilmDetail = {
   adult: false;
@@ -17,7 +17,7 @@ export type FilmDetail = {
   poster_path: string;
   production_companies: ProductionCompany[];
   production_countries: ProductionCountry[];
-  release_date: '2026-12-16';
+  release_date: "2026-12-16";
   revenue: 1171440792;
   runtime: 150;
   softcore: false;

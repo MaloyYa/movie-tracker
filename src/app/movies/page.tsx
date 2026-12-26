@@ -1,8 +1,8 @@
-import { MovieHero } from './_components';
+import { MovieHero } from "./_components";
 
 export default function MoviePage() {
   return (
-    <main className='w-full flex-1'>
+    <main className="w-full flex-1">
       <MovieHero />
 
       <section>

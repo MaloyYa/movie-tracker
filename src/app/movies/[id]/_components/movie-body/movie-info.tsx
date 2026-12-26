@@ -1,19 +1,19 @@
-import { FilmDetails } from './film-details';
+import { MovieDetails } from './movie-details';
 
-interface FilmInfoProps {
+interface MovieInfoProps {
   overview: string;
   origin_country: Array<string>;
   status: string;
   runtime: number;
   release_date: string;
 }
-export default function FilmInfo({
+export default function MovieInfo({
   overview,
   origin_country,
   status,
   runtime,
   release_date
-}: FilmInfoProps) {
+}: MovieInfoProps) {
   const countries = origin_country.join(',');
   const dayRelease = new Date(release_date).getDate();
   const monthRelease = new Date(release_date).getMonth();
@@ -29,7 +29,7 @@ export default function FilmInfo({
         </p>
       </div>
       <hr className='text-(--foreground-secondary) mb-4 font-bold' />
-      <FilmDetails
+      <MovieDetails
         countries={countries}
         dateRelease={formattedDate}
         runtime={runtime}

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 type SortMenuProps = {
   label: string;
   parameter: string;

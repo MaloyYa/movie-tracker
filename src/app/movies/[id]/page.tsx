@@ -5,8 +5,17 @@ import { ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FilmHero } from './_components';
-import FilmBody from './_components/film-body/film-body';
+
+import { MovieHero } from './_components/movie-hero';
+import MovieBody from './_components/movie-body/movie-body';
+import { Suspense } from 'react';
+
+import { MovieCast } from './_components/movie-cast';
+import {
+  MovieCastSkeleton,
+  SimilarMoviesSkeleton
+} from './_components/skeletons';
+import { SimilarMovies } from './_components/similar-movies';
 
 export default async function Page(props: PageProps<'/movies/[id]'>) {
   const { id } = await props.params;
@@ -24,10 +33,8 @@ export default async function Page(props: PageProps<'/movies/[id]'>) {
     overview,
     origin_country,
     status,
-    vote_count,
-    ...other
+    vote_count
   } = film;
-  console.log(other);
 
   return (
     <>
@@ -49,7 +56,7 @@ export default async function Page(props: PageProps<'/movies/[id]'>) {
           </div>
         </Link>
 
-        <FilmHero
+        <MovieHero
           genres={genres}
           title={title}
           original_title={original_title}
@@ -59,7 +66,7 @@ export default async function Page(props: PageProps<'/movies/[id]'>) {
           vote_average={vote_average}
         />
       </div>
-      <FilmBody
+      <MovieBody
         overview={overview}
         origin_country={origin_country}
         status={status}
@@ -69,6 +76,12 @@ export default async function Page(props: PageProps<'/movies/[id]'>) {
         vote_count={vote_count}
         vote_average={vote_average}
       />
+      <Suspense fallback={<MovieCastSkeleton />}>
+        <MovieCast movie_id={id} />
+      </Suspense>
+      <Suspense fallback={<SimilarMoviesSkeleton />}>
+        <SimilarMovies movie_id={id} />
+      </Suspense>
     </>
   );
 }

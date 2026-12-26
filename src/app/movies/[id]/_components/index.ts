@@ -1,1 +1,1 @@
-export { FilmHero } from './film-hero';
+export { MovieHero } from "./movie-hero";
