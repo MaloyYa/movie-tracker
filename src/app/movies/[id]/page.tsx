@@ -1,9 +1,8 @@
 import { TMDB_IMAGE_BASE_URL } from '@/app/constants';
 import { getFilmById } from '@/app/lib/tmdb/endpoints';
-import { ArrowLeft } from 'lucide-react';
 
 import Image from 'next/image';
-import Link from 'next/link';
+
 import { notFound } from 'next/navigation';
 
 import { MovieHero } from './_components/movie-hero';
@@ -15,7 +14,8 @@ import {
   MovieCastSkeleton,
   SimilarMoviesSkeleton
 } from './_components/skeletons';
-import { SimilarMovies } from './_components/similar-movies';
+
+import { BackButton, SimilarMovies } from './_components';
 
 export default async function Page(props: PageProps<'/movies/[id]'>) {
   const { id } = await props.params;
@@ -46,15 +46,7 @@ export default async function Page(props: PageProps<'/movies/[id]'>) {
           fill
           className=' items-center opacity-35 rounded-lg object-center -z-10 w-full border-(--border-subtle)'
         />
-        <Link
-          href='/movies'
-          className='p-2  block rounded-md text-(--foreground-secondary) bg-transparent hover:text-(--foreground) transition-transform duration-300 mb-5 md:mb-10'
-        >
-          <div className='flex gap-2'>
-            <ArrowLeft />
-            <p className='font-bold'>Вернуться к каталогу</p>
-          </div>
-        </Link>
+        <BackButton />
 
         <MovieHero
           genres={genres}

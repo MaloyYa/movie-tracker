@@ -40,3 +40,23 @@ export async function getSimilarMovies(movie_id: string) {
   const similars = await tmdbFetch<SimilarMoviesResponse>(url);
   return similars;
 }
+
+export async function getDiscoverMovies({
+  page = '1',
+  sort_by = 'popularity.desc'
+}: {
+  sort_by?: string;
+  page?: string;
+}) {
+  const searchParams = new URLSearchParams({
+    language: 'ru-RU',
+    sort_by,
+    page
+  });
+
+  const discovers = await tmdbFetch<MoviesResponse>(
+    `/discover/movie?${searchParams.toString()}`
+  );
+
+  return discovers;
+}

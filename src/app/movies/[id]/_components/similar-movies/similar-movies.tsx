@@ -11,13 +11,14 @@ export default async function SimilarMovies({
   const response = await getSimilarMovies(movie_id);
   const similars = response?.results ?? [];
 
-  return (
-    <GridSection
-      title='Похожие фильмы'
-      hrefTitle='Показать все'
-      href={`/movies/${movie_id}/similar`}
-      renderArray={similars.slice(0, 5)}
-      renderItem={similar => <SimilarMovieItem {...similar} />}
-    />
-  );
+  if (similars)
+    return (
+      <GridSection
+        title='Похожие фильмы'
+        hrefTitle='Показать все'
+        href={`/movies/${movie_id}/similar`}
+        renderArray={similars.slice(0, 5)}
+        renderItem={similar => <SimilarMovieItem {...similar} />}
+      />
+    );
 }

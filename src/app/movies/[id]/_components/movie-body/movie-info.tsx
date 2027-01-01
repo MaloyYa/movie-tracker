@@ -15,10 +15,22 @@ export default function MovieInfo({
   release_date
 }: MovieInfoProps) {
   const countries = origin_country.join(',');
-  const dayRelease = new Date(release_date).getDate();
-  const monthRelease = new Date(release_date).getMonth();
-  const yearRelease = new Date(release_date).getFullYear();
-  const formattedDate = [dayRelease, monthRelease, yearRelease].join('.');
+  const dayRelease = new Date(release_date)
+    .getDate()
+    .toString()
+    .padStart(2, '0');
+  const monthRelease = new Date(release_date)
+    .getMonth()
+    .toString()
+    .padStart(2, '0');
+  const yearRelease = new Date(release_date)
+    .getFullYear()
+    .toString()
+    .padStart(2, '0');
+  const formattedDate =
+    dayRelease && monthRelease && yearRelease
+      ? [dayRelease, monthRelease, yearRelease].join('.')
+      : 'Неизвестно';
 
   return (
     <div className='flex flex-col md:flex-3 mb-5'>

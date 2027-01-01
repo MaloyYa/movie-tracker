@@ -23,8 +23,8 @@ export default function SimilarMovieItem({
         alt={title}
         className='rounded-t-md w-full object-cover hover:scale-105 transition-transform duration-300 h-80'
       />
-      <h4 className='font-semibold pl-2'>{title}</h4>
-      <div className='flex w-1/2 justify-between pl-2'>
+      <h4 className='font-semibold pl-2 line-clamp-2'>{title}</h4>
+      <div className='flex w-1/2 justify-between pl-2 mt-auto'>
         <div className='flex gap-2 items-center'>
           <Star className='size-5 stroke-(--accent) fill-(--accent)' />
           <p className='font-medium text-(--foreground)'>

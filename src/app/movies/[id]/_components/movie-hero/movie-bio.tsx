@@ -1,4 +1,4 @@
-import { CalendarDays, Clock4, Star } from "lucide-react";
+import { CalendarDays, Clock4, Star } from 'lucide-react';
 
 interface MovieBioProps {
   vote_average: number;
@@ -9,34 +9,33 @@ interface MovieBioProps {
 export default function MovieBio({
   vote_average,
   release_date,
-  runtime,
+  runtime
 }: MovieBioProps) {
-  const dateRelease = new Date(release_date).getFullYear();
+  const dateRelease = new Date(release_date).getFullYear() ?? 'Неизвестно';
   return (
-    <div className="flex gap-6  mb-4">
-      <div className="flex gap-2 items-center">
-        <Star className="fill-(--accent) stroke-(--accent)" />
+    <div className='flex gap-6  mb-4'>
+      <div className='flex gap-2 items-center'>
+        <Star className='fill-(--accent) stroke-(--accent)' />
         <p>
-          {" "}
-          <em className="flex items-center">
-            <strong className="text-lg md:text-2xl lg:text-3xl mr-2">
+          <em className='flex items-center'>
+            <strong className='text-lg md:text-2xl lg:text-3xl mr-2'>
               {vote_average.toFixed(1)}
             </strong>
-            <span className="text-sm md:text-base text-(--muted) font-bold">
+            <span className='text-sm md:text-base text-(--muted) font-bold'>
               / 10.0
             </span>
           </em>
         </p>
       </div>
-      <div className="flex gap-2 items-center">
+      <div className='flex gap-2 items-center'>
         <CalendarDays />
-        <p className="text-lg md:text-xl">
+        <p className='text-lg md:text-xl'>
           <strong>{dateRelease}</strong>
         </p>
       </div>
-      <div className="flex gap-2 items-center">
+      <div className='flex gap-2 items-center'>
         <Clock4 />
-        <p className="text-lg md:text-xl">
+        <p className='text-lg md:text-xl'>
           <strong>{runtime} мин.</strong>
         </p>
       </div>
